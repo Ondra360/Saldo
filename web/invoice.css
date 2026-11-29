@@ -1,0 +1,73 @@
+dialog:has(.paper-preview) { width:min(900px,calc(100% - 20px)); }
+dialog:has(#newForm),dialog:has(#docForm) { width:min(930px,calc(100% - 20px)); }
+.invoice-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.paper-preview { background:#eae8e5; border:1px solid #ddd; padding:14px; overflow:auto; }
+.invoice-paper { margin:auto; width:210mm; max-width:100%; min-width:162mm; min-height:296mm; padding:12mm 10mm 4mm; background:white; color:#111; font:9pt/1.23 Arial,sans-serif; display:flex; flex-direction:column; overflow-wrap:anywhere; }
+.paper-title,.paper-parties,.paper-sign { display:grid; grid-template-columns:1fr 1fr; }
+.paper-title { align-items:end; font-size:12pt; line-height:1.2; }
+.paper-title b:last-child { text-align:right; }
+.paper-tags { margin:1mm 0; color:#555; font-size:8pt; }
+.paper-parties,.paper-issued,.paper-tax,.paper-sign { border:0.2mm solid #bbb; }
+.paper-buyer { border-left:0.2mm solid #777; }
+.paper-address { padding:1mm; min-height:37mm; white-space:normal; }
+.paper-address strong { display:block; padding:.8mm 0; }
+.paper-buyer .paper-address { min-height:36mm; }
+.paper-rule,.paper-symbols { padding:.5mm 1mm; border-bottom:.3mm solid #111; }
+.paper-rule { border-top:.3mm solid #111; }
+.paper-pair { display:flex; align-items:baseline; justify-content:space-between; gap:2mm; }
+.paper-pair b { text-align:right; }
+.paper-dates { padding:.5mm 0 .5mm 1mm; }
+.paper-dates .paper-pair { align-items:stretch; }
+.paper-dates .paper-pair b { width:47%; text-align:center; border:0.2mm solid #999; border-bottom:0; }
+.paper-dates .paper-pair:last-child b { border-bottom:.2mm solid #999; }
+.paper-dates .paper-pair:first-child b { border:0; font-weight:400; }
+.invoice-paper table { border-collapse:collapse; width:100%; font:inherit; }
+.invoice-paper th,.invoice-paper td { font:inherit; color:inherit; background:transparent; border:0; padding:.65mm .9mm; text-align:right; vertical-align:top; white-space:nowrap; }
+.invoice-paper .paper-items { border:0.2mm solid #aaa; border-top:0; }
+.paper-items .item-name { width:36%; }
+.paper-items td:first-child,.paper-items th:first-child { text-align:left; white-space:normal; }
+.paper-items td:first-child { font-weight:bold; }
+.paper-items td[colspan]:first-child { font-weight:400; }
+.paper-items tr { border-bottom:.18mm solid #bbb; break-inside:avoid; }
+.paper-items thead { display:table-header-group; }
+.paper-summary { padding:.6mm 1mm; border:.45mm solid #111; break-inside:avoid; }
+.paper-subtotal { display:grid; grid-template-columns:1fr auto auto auto; column-gap:2mm; }
+.paper-subtotal span:not(:first-child) { text-align:right; min-width:24mm; }
+.paper-summary .paper-pair b { font-weight:400; }
+.paper-summary .paper-pair:last-child,.paper-summary .paper-pair:last-child b { font-weight:700; }
+.paper-issued { min-height:39mm; padding:1mm; border-top:0; break-inside:avoid; }
+.paper-qr { display:flex; align-items:flex-end; gap:1mm; margin-top:1.4mm; }
+.paper-qr svg { width:31mm; height:31mm; display:block; }
+.paper-tax { display:flex; justify-content:flex-end; align-items:flex-start; gap:2mm; border-top:0; padding:.6mm 5mm; break-inside:avoid; }
+.paper-tax span { white-space:nowrap; }
+.paper-tax table { width:62%; }
+.paper-tax th,.paper-tax td { padding:.4mm 1mm; }
+.paper-sign { min-height:33mm; padding:.8mm 1mm; border-top:0; break-inside:avoid; }
+.paper-footer { margin-top:auto; padding-top:4mm; font-size:7pt; }
+.paper-footer div { border-top:.2mm solid #aaa; padding-top:.6mm; }
+.invoice-fields { margin:14px 0; }
+.invoice-fields summary { cursor:pointer; font-weight:600; }
+.invoice-fields .formgrid { margin-top:10px; }
+.invoice-fields select { width:100%; }
+.item-editor { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; border:1px solid #ded8df; border-radius:6px; padding:12px; margin:12px 0; }
+.invoice-lines { margin-top:18px; padding-top:4px; border-top:1px solid #e4dce5; }
+.item-editor legend { font-weight:600; }
+.item-editor label:first-of-type { grid-column:1 / -1; }
+.item-editor input { width:100%; }
+.line-sum:not(:empty),.rounding:not([hidden]) { display:block; margin:8px 0; }
+.rounding[hidden],#printed-invoice { display:none; }
+@media(max-width:600px) {
+  .paper-preview { padding:6px; }
+  .item-editor { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@page {
+  size:A4 portrait; margin:12mm 10mm 8mm;
+  @bottom-center { content:"Strana " counter(page) " / " counter(pages); font:7pt Arial,sans-serif; color:#111; }
+}
+@media print {
+  body:has(#printed-invoice) { margin:0!important; padding:0!important; background:white; display:block; }
+  body:has(#printed-invoice) > :not(#printed-invoice) { display:none!important; }
+  body:has(#printed-invoice) dialog::backdrop { display:none; }
+  #printed-invoice { display:flex; min-width:0; width:100%; max-width:none; min-height:276mm; margin:0; padding:0; }
+  #printed-invoice > * { flex-shrink:0; }
+}

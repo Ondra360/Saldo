@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="cs">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Můj účet · Saldo</title><link rel="stylesheet" href="/style.css"><script defer src="/login.js"></script></head>
+<body class="account-page"><main class="account-card">
+<div class="account-brand"><span aria-hidden="true">S</span>Saldo</div>
+<h1 id="heading">Přihlášení</h1>
+<p id="intro" class="sub">Přihlaste se ke svým fakturám e-mailem a heslem.</p>
+<form class="flow" method="post">
+<label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+<label>Heslo<input type="password" name="password" autocomplete="current-password" required></label>
+<label class="check"><input type="checkbox" id="showPassword"> Zobrazit heslo</label>
+<label id="codeField" hidden>Ověřovací kód<input name="token" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" autocomplete="one-time-code" disabled></label>
+<button class="btn primary" id="submit">Přihlásit se</button>
+<p role="status" aria-live="polite"></p>
+</form>
+<button type="button" class="account-switch" id="resend" hidden>Poslat nový kód</button>
+<button type="button" class="account-switch" id="switch">Vytvořit účet</button>
+</main></body></html>

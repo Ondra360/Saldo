@@ -1,0 +1,15 @@
+{
+  "name": "saldo-finance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "pages:url": "node scripts/pages-url.mjs",
+    "start": "node --env-file-if-exists=.env scripts/local.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}
